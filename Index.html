@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-book-open"></i> Flashcard Quiz App</h1>
+            <p>Study smarter with customizable flashcards!</p>
+        </header>
+
+        <!-- Flashcard Display -->
+        <div class="flashcard-container">
+            <div class="flashcard" id="flashcard">
+                <div class="card-front" id="cardFront">
+                    <h2 id="question">Click "Add Card" to create your first flashcard!</h2>
+                </div>
+                <div class="card-back" id="cardBack" style="display: none;">
+                    <h2 id="answer"></h2>
+                </div>
+                <button class="show-answer-btn" id="showAnswerBtn">
+                    <i class="fas fa-eye"></i> Show Answer
+                </button>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="nav-buttons">
+                <button id="prevBtn" class="nav-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                <button id="nextBtn" class="nav-btn"><i class="fas fa-chevron-right"></i> Next</button>
+            </div>
+
+            <!-- Card Counter -->
+            <div class="card-counter">
+                <span id="counter">Card 0 of 0</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="addBtn" class="action-btn primary"><i class="fas fa-plus"></i> Add Card</button>
+            <button id="editBtn" class="action-btn"><i class="fas fa-edit"></i> Edit Card</button>
+            <button id="deleteBtn" class="action-btn danger"><i class="fas fa-trash"></i> Delete Card</button>
+        </div>
+
+        <!-- Add/Edit Modal -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add New Flashcard</h3>
+                    <button class="close-btn" id="closeBtn">&times;</button>
+                </div>
+                <form id="cardForm">
+                    <div class="form-group">
+                        <label for="questionInput"><i class="fas fa-question-circle"></i> Question:</label>
+                        <textarea id="questionInput" placeholder="Enter your question..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="answerInput"><i class="fas fa-lightbulb"></i> Answer:</label>
+                        <textarea id="answerInput" placeholder="Enter the answer..." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn primary">Save Card</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
